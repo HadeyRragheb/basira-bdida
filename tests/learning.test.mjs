@@ -13,6 +13,14 @@ test('complete mathematical phrases take precedence and Arabic conjunctions are 
   assert.equal(termMatches('مجموعتنا مجالاتها').length,0);
   assert.equal(termMatches('غيّر المعطيات وشاهد ما يحدث').length,0);
 });
+test('scope means binding scope in logic and lambda, and a numeric range in induction',()=>{
+  assert.equal(termMatches('خارج هذا النطاق','induction')[0].he,'הטווח');
+  assert.equal(termMatches('النطاق الخارجي','logic')[0].he,'תחום הקשירה');
+  assert.equal(termMatches('الأسماء والنطاق','lambda')[0].he,'תחום הקשירה');
+});
+test('the definite symmetric difference has a grammatical Hebrew label',()=>{
+  assert.equal(termMatches('الفرق المتماثل')[0].he,'ההפרש הסימטרי');
+});
 test('visual differences use full mathematical structure, including nested sets and pairs',()=>{
   const snapshot=text=>({route:'sets',output:text,items:parseSet(text).items.map(v=>({key:key(v),label:show(v)}))});
   const diff=setTransition(snapshot('{∅,{∅},<1,2>}'),snapshot('{{∅},<2,1>,1}'));
