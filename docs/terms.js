@@ -6,7 +6,7 @@ export const TERMS = [
   ['الدالة العكسية','הפונקציה ההופכית'],['دالة عكسية','פונקציה הופכית'],
   ['مجموعة القوى','קבוצת חזקה'],['مجموعة قوى','קבוצת חזקה'],['مجموعة جزئية','תת־קבוצה'],['مجموعات جزئية','תתי־קבוצות'],
   ['المجموعة الخالية','הקבוצה הריקה'],['مجموعة خالية','קבוצה ריקה'],['مجموعة شاملة','קבוצה כוללת'],['المجموعة الشاملة','הקבוצה הכוללת'],
-  ['الفرق المتماثل','הפרש הסימטרי'],['فرق متماثل','הפרש סימטרי'],['الضرب الديكارتي','המכפלה הקרטזית'],['ضرب ديكارتي','מכפלה קרטזית'],
+  ['الفرق المتماثل','ההפרש הסימטרי'],['فرق متماثل','הפרש סימטרי'],['الضرب الديكارتي','המכפלה הקרטזית'],['ضرب ديكارتي','מכפלה קרטזית'],
   ['المجال المقابل','הטווח האפשרי'],['مجال مقابل','טווח אפשרי'],['حالة الأساس','בסיס האינדוקציה'],['خطوة الانتقال','צעד האינדוקציה'],
   ['الاستقراء القوي','אינדוקציה שלמה'],['استقراء قوي','אינדוקציה שלמה'],['فرضية الاستقراء','הנחת האינדוקציה'],
   ['المكمّم الخارجي','הכמת החיצוני'],['المكمّم الداخلي','הכמת הפנימי'],['مكمّم كلي','כמת כולל'],['مكمّم وجودي','כמת קיומי'],
@@ -24,19 +24,19 @@ export const TERMS = [
   ['المجموعات','קבוצות'],['المجموعة','קבוצה'],['مجموعة','קבוצה'],['الفترات','קטעים'],['الفترة','קטע'],['فترة','קטע'],
   ['الصورة','תמונה'],['صورة','תמונה'],['السوابق','מקורות'],['سوابق','מקורות'],['المجال','תחום'],['مجال','תחום'],
   ['التباين','חד־חד־ערכיות'],['متباينة','חד־חד־ערכית'],['التباينية','חד־חד־ערכיות'],['الشمول','על'],['شاملة','על'],['التقابل','התאמה חד־חד־ערכית ועל'],
-  ['التركيب','הרכבה'],['تركيب','הרכבה'],['الهوية','זהות'],['النطاق','טווח הקשירה'],['بناء شاهد','בניית עד'],['شاهد فشل الاحتواء','עד לאי־הכלה'],['شاهد عدم التباين','עד לאי־חד־חד־ערכיות'],['يوتا','יוטא'],['لامبدا','למדא']
+  ['التركيب','הרכבה'],['تركيب','הרכבה'],['الهوية','זהות'],['النطاق','הטווח'],['بناء شاهد','בניית עד'],['شاهد فشل الاحتواء','עד לאי־הכלה'],['شاهد عدم التباين','עד לאי־חד־חד־ערכיות'],['يوتا','יוטא'],['لامبدا','למדא']
 ].sort((a,b)=>b[0].length-a[0].length);
 const escapeRE = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const pattern = new RegExp('(?<![\\p{L}\\p{M}])([وفبك]?)('+TERMS.map(t=>escapeRE(t[0])).join('|')+')(?![\\p{L}\\p{M}])','gu');
 const dictionary = new Map(TERMS);
-export function termMatches(text) {
-  return [...String(text).matchAll(pattern)].map(m=>({start:m.index,end:m.index+m[0].length,ar:m[0],he:dictionary.get(m[2])}));
+export function termMatches(text,context='general') {
+  return [...String(text).matchAll(pattern)].map(m=>({start:m.index,end:m.index+m[0].length,ar:m[0],he:m[2]==='النطاق'&&['logic','lambda'].includes(context)?'תחום הקשירה':dictionary.get(m[2])}));
 }
 export function clearTermAnnotations(root=document) {
   for(const span of root.querySelectorAll('[data-term-pair]')) span.replaceWith(document.createTextNode(span.dataset.termPair));
   root.normalize();
 }
-export function annotateTerms(root,always=false) {
+export function annotateTerms(root,always=false,context='general') {
   if(!root)return;
   const skip='script,style,input,textarea,select,svg,math,bdi,[data-tex],[data-term-pair],.user-content,.term,.topic-he,[lang="he"],[data-preserve-language]';
   const scopeFor=el=>el.closest('.lesson section,.feedback,.quiz-question,.proof-step,.change,.note,details,.card,.page-heading')||root;
@@ -51,7 +51,7 @@ export function annotateTerms(root,always=false) {
     if(el.closest('h1,h2,h3')?.querySelector('[lang="he"]'))continue;
     const scope=scopeFor(el);if(!seen.has(scope))seen.set(scope,new Set());
     const headings=!!el.closest('h1,h2,h3,h4,.card-label');
-    const matches=termMatches(node.nodeValue).filter(m=>{
+    const matches=termMatches(node.nodeValue,context).filter(m=>{
       // Existing bilingual phrasing already supplies the translation.
       const tail=node.nodeValue.slice(m.end);
       if(/^\s*[—·(]?\s*[\u0590-\u05ff]/u.test(tail))return false;

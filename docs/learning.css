@@ -93,3 +93,14 @@
 @media(min-width:1001px){.result-card>header small{display:none}.transition-footer{padding:8px 16px}}
 
 .mobile-inline-value{display:block;font:14px/1.4 Consolas,monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue)}
+
+/* Keep the full menu accessible on narrow phones and align the Venn legend. */
+.venn-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;text-align:center}
+.transition-footer{max-height:150px;overflow:auto;overscroll-behavior:contain}
+@media(max-width:760px){.result-focus .visual [data-motion-key] text{font-size:22px!important}}
+@media(max-width:360px){.brand strong{display:none}.topbar .brand{gap:0}.topbar .header-actions{gap:3px}.topbar .header-actions .quiet{padding:5px 6px}}
+
+.diagram-scroll-hint{display:none}
+@media(max-width:760px){.number-line{overflow-x:auto;overscroll-behavior-x:contain}.number-line svg{min-width:440px;max-height:none}.number-line svg text{font-size:18px!important}.diagram-scroll-hint{display:block;font-size:14px;color:var(--muted)}}
+
+.number-line{direction:ltr}
