@@ -23,6 +23,12 @@ Use Node 20+ and run `node server.mjs`, then open http://127.0.0.1:4173. Run `np
 - RTL interface; isolated LTR math; searchable Arabic/Hebrew glossary.
 - Local storage and JSON export/import. No AI service, telemetry, account, or external database required for app functionality.
 
+## Learning workspace
+
+The desktop labs keep inputs alongside a sticky result panel. Explanations expand separately; narrow screens offer editor/result navigation and a compact result bar. Incomplete input retains a clearly labelled last valid result.
+
+Arabic explanations annotate mathematical vocabulary in Hebrew at the first occurrence in each section. Learning preferences can show every occurrence or disable educational motion; device reduced-motion preferences take priority. Set elements, relation/function arrows and interval endpoints use stable visual identities, while results are calculated immediately. Preferences and existing progress remain in browser-local storage.
+
 ## Mathematical scope
 
 Finite sets use structural equality, not JavaScript object identity. Ordered pairs preserve order. Relations use right-to-left composition. Function equality follows the course's extensional convention. Infinite interval examples have separately authored proofs; finite plots are not treated as proofs of infinite claims. Lambda substitution is capture-avoiding and domain-aware for the supported numeric domains. Open proofs are self-reviewed, never represented as automatically graded.
