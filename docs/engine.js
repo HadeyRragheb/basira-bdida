@@ -1,4 +1,9 @@
 // Deterministic finite mathematics. No evaluation of executable input.
+export function functionProperties(R,A,B){
+  const p=properties(R,A,B);
+  if(!p.func)throw new MathError('هذا لا يعرّف دالة من A إلى B المحددتين. لا نفحص الشمول والتباين قبل صلاحية التعريف.');
+  return p;
+}
 export class MathError extends Error {constructor(message,pos=0){super(message);this.pos=pos;}}
 export const set=items=>({kind:'set',items:[...new Map(items.map(x=>[key(x),x])).values()].sort((a,b)=>typeof a==='number'&&typeof b==='number'?a-b:key(a).localeCompare(key(b),'en',{numeric:true}))});
 export const pair=(a,b)=>({kind:'pair',a,b});
