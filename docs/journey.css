@@ -1,0 +1,44 @@
+/* Sequential reading, with the original complete lab available inline or in focus mode. */
+.journey{max-width:1100px;margin:auto;min-width:0}
+.journey-nav{display:flex;gap:6px;position:sticky;top:76px;z-index:12;background:var(--bg);padding:10px 0;overflow-x:auto;max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
+.journey-nav button{flex:0 0 auto;font-size:14px;padding:7px 12px}
+.journey-section{scroll-margin-top:148px;margin:22px 0;min-width:0}
+.journey-section>h2{font-size:23px;margin:0 0 15px}
+.journey-copy{max-width:850px;margin-inline:auto;line-height:1.95}
+.journey-copy p{margin-bottom:0}
+.journey .lesson-prerequisites{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.journey .lab-grid{align-items:start}
+.journey .lab-topline{flex-wrap:wrap}
+.journey .result-card{top:140px}
+.journey .lab-editor,.journey #lab-output{scroll-margin-top:155px}
+.journey-actions,.journey-next{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.journey-next{border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.journey-question{margin:18px 0;scroll-margin-top:148px}
+.journey-question h3{font-size:20px;line-height:1.8}
+.journey-question .feedback{margin:14px 0}
+.journey .math-inline,.search-result .math-inline{max-width:100%}
+.journey .formula,.journey .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:8px}
+.journey .math-inline:has(>.katex){display:inline-block;vertical-align:middle;overflow-x:auto;overflow-y:hidden}
+.journey .hebrew{overflow-wrap:anywhere}
+.header-actions .search-open{white-space:nowrap}
+.lab-mobile-nav>button{min-width:0;overflow:hidden}
+.lab-mobile-nav>button>span{display:block;white-space:normal}
+.journey-nav{scrollbar-width:none}
+.journey-nav::-webkit-scrollbar{display:none}
+@media(max-width:1450px){body:has(.journey) .header-center{display:none}}
+@media(max-width:1000px){.layout{display:block}.sidebar{display:none;position:fixed;right:0;top:69px;z-index:30;width:270px;height:calc(100dvh - 69px);box-shadow:-30px 0 100px #0007}.sidebar.open{display:block}.mobile-menu{display:block}.topbar{height:69px;padding-inline:15px}.header-center,.brand small,.header-actions .theme-label{display:none}.brand strong{font-size:22px}.brand-symbol{width:36px;height:39px}.header-actions{gap:5px}.header-actions .quiet{padding:5px 9px;font-size:13px}.journey-nav{top:69px}.journey .lab-mobile-nav{top:119px}}
+@media(max-width:1099px){.journey .result-card{position:static;max-height:none!important}.journey .result-inner{overflow:visible}}
+.search-dialog{width:min(760px,calc(100vw - 24px));max-height:85dvh;padding:22px;box-sizing:border-box}
+.search-dialog form{margin:14px 0}
+.search-dialog input{width:100%;box-sizing:border-box}
+.search-results{display:grid;gap:10px}
+.search-result{display:block;width:100%;text-align:start;padding:15px;min-width:0}
+.search-result strong,.search-result small,.search-result .search-excerpt{display:block}
+.search-result small,.search-help{color:var(--muted);font-size:13px}
+.search-result .search-excerpt{font-size:14px;margin-top:5px;overflow-wrap:anywhere;max-height:6em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.search-result .math-inline{overflow:hidden}
+.search-result bdi{unicode-bidi:isolate}
+#search-count{min-height:24px;font-size:14px;color:var(--muted)}
+@media(min-width:1100px){body:has(.journey) .layout{grid-template-columns:210px minmax(0,1fr)}body:has(.journey) main{padding-inline:28px}.journey .lab-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.journey .lab-editor{position:sticky;top:140px;max-height:calc(100dvh - 155px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;padding-bottom:8px}.journey .result-card{position:sticky;display:flex;flex-direction:column;max-height:calc(100dvh - 155px)}.journey .result-inner{overflow-y:auto;overscroll-behavior-y:contain}}
+@media(max-width:760px){.journey-nav{top:69px;padding:8px 0;gap:5px}.journey-nav button{font-size:13px;padding:6px 10px}.journey-section{scroll-margin-top:132px}.journey-copy{padding:17px}.journey-question{padding:17px}.journey-actions{align-items:start}.journey .lab-grid{display:block}.journey #lab-output{margin-top:15px}.journey .result-card{max-height:none!important;position:static}.journey .result-inner{max-height:none}.journey .lab-mobile-nav{top:119px}.journey-next button{font-size:13px}.search-dialog{padding:16px}.header-actions .search-open{padding-inline:8px}.header-center{display:none}}
+@media(max-width:400px){.header-actions{gap:3px}.header-actions button{padding-inline:6px!important;font-size:12px!important}.brand{gap:4px}.brand-symbol{width:29px;height:32px}.brand strong{font-size:19px}.header-actions .desktop-label{display:none}}
