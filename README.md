@@ -1,5 +1,11 @@
 # Basira · بصيرة · בסירה
 
+**Merged release build — 2026-12-01.** Serve this folder with `node server.mjs`.
+Published website: https://hadeyrragheb.github.io/basira-bdida/
+Versioned asset URLs keep returning visitors on one consistent build.
+
+The reading view now follows idea → definition → example → pitfall → full interactive lab → six inline questions → proof. Focus mode retains all seven original labs, diagrams, motion, preferences and proof workshops. Header search covers Arabic and Hebrew lessons, questions, proof workshops and glossary terms, and opens the matching section directly. Existing version-1 browser progress is retained; inline answers are optional additions to the same backup format.
+
 Interactive Discrete Mathematics 1 learning website in Arabic and Hebrew.
 
 **Open the website:** https://HadeyRragheb.github.io/basira-bdida/
